@@ -1,0 +1,1 @@
+Run the file using this command : uvicorn main:app --reload
