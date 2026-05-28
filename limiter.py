@@ -21,10 +21,26 @@ class TokenBucket:
             self.tokens = min(self.capacity, self.tokens + new_tokens)
             self.last_refill = now
 
+    # def consume(self, tokens=1):
+    #     self.refill()
+
+    #     if self.tokens >= tokens:
+    #         self.tokens -= tokens
+    #         return True
+    #     return False
+
     def consume(self, tokens=1):
         self.refill()
 
+        print(f"Available Tokens Before Request: {self.tokens}")
+
         if self.tokens >= tokens:
             self.tokens -= tokens
+
+            print(f"Request Allowed. Remaining Tokens: {self.tokens}")
+
             return True
+
+        print("Rate Limit Exceeded")
+
         return False
